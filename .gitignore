@@ -1,0 +1,12 @@
+# Local AI runtime state
+.atl/
+
+# Node modules
+node_modules/
+
+# Environment files
+.env
+
+# OS files
+.DS_Store
+Thumbs.db

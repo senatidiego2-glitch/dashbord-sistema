@@ -1,0 +1,95 @@
+
+<!-- Contenedor del Drawer -->
+<div id="drawerEscalamiento" class="drawer-overlay">
+    <div class="drawer-panel" id="panelEscalamiento">
+        <div class="drawer-header">
+            <h2 id="drawerTitle">Tickets</h2>
+            <button class="drawer-close" onclick="cerrarDrawerEscalamiento()">&times;</button>
+        </div>
+        <div class="drawer-body">
+            <div style="overflow-x: auto;">
+                <table class="drawer-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Asunto</th>
+                            <th>Fecha Creación</th>
+                            <th>Asignado a</th>
+                            <th>Tarea</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="drawerTableBody">
+                        <!-- Se llena con JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="drawer-footer">
+            <button class="btn-export-drawer" onclick="exportarDrawerAExcel()">📊 Exportar esta lista a Excel</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// Estado global para exportación
+window.drawerData = [];
+window.drawerTitle = "";
+
+function abrirDrawerEscalamiento(titulo, tickets) {
+    window.drawerData = tickets;
+    window.drawerTitle = titulo;
+    
+    document.getElementById('drawerTitle').innerText = "Tickets: " + titulo;
+    const tbody = document.getElementById('drawerTableBody');
+    tbody.innerHTML = '';
+    
+    if (tickets.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">No hay tickets para mostrar</td></tr>';
+    } else {
+        tickets.forEach(t => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${t.name || ''}</td>
+                <td>${t.asunto || 'Sin asunto'}</td>
+                <td>${(t.creation || '').split(' ')[0]}</td>
+                <td>${t.asignado_a || t.gestor || 'Sin asignar'}</td>
+                <td>${t.codigo_tarea || '---'}</td>
+                <td>${t.estado || ''}</td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+    
+    document.getElementById('drawerEscalamiento').classList.add('active');
+    document.getElementById('panelEscalamiento').classList.add('active');
+}
+
+function cerrarDrawerEscalamiento() {
+    document.getElementById('drawerEscalamiento').classList.remove('active');
+    document.getElementById('panelEscalamiento').classList.remove('active');
+}
+
+// Cerrar al hacer clic fuera
+document.getElementById('drawerEscalamiento').addEventListener('click', (e) => {
+    if (e.target.id === 'drawerEscalamiento') cerrarDrawerEscalamiento();
+});
+
+function exportarDrawerAExcel() {
+    if (window.drawerData.length === 0) return;
+    
+    const wb = XLSX.utils.book_new();
+    const wsData = window.drawerData.map(t => ({
+        "ID del ticket": t.name,
+        "Asunto": t.asunto,
+        "Fecha de creación": (t.creation || '').split(' ')[0],
+        "Asignado a": t.asignado_a || t.gestor || 'Sin asignar',
+        "Tarea": t.codigo_tarea || '---',
+        "Estado actual": t.estado
+    }));
+    
+    const ws = XLSX.utils.json_to_sheet(wsData);
+    XLSX.utils.book_append_sheet(wb, ws, "Tickets");
+    XLSX.writeFile(wb, `Reporte_${window.drawerTitle.replace(/\s+/g, '_')}.xlsx`);
+}
+</script>

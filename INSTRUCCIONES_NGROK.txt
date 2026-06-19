@@ -1,0 +1,46 @@
+======================================================
+INSTRUCCIONES - DASHBOARD EN NGROK
+======================================================
+
+Si el dashboard carga pero NO muestra datos del ERP:
+
+1. VERIFICAR CONEXIÓN:
+   - Click en "Configuración" (engranaje en la sidebar)
+   - Click en "Verificar Conexión ERP" (botón verde)
+   - Verá el estado de la conexión y errores si los hay
+
+2. CAMBIAR CREDENCIALES DEL ERP:
+   - Click en "Configuración"
+   - Ingrese el email del ERP en "Email ERP"
+   - Ingrese su contraseña del ERP en "Contraseña ERP"
+   - Click en "Guardar Credenciales"
+   - El dashboard se recargará automáticamente
+
+3. RESOLVER PROBLEMAS COMUNES:
+
+   ❌ "Error 401" o "Usuario no encontrado":
+   → Las credenciales son incorrectas
+   → Verifique que el usuario/contraseña sean válidos en el ERP
+   
+   ❌ "Error de timeout":
+   → El servidor del ERP está lento o no responde
+   → Intente más tarde
+   
+   ❌ "Certificate error":
+   → Problema de SSL/TLS con el servidor del ERP
+   → Contacte al administrador
+
+4. URL DEL PROXY LOCAL (si es necesario):
+   - Normalmente se detecta automáticamente
+   - Si accede desde ngrok, la URL se llena automáticamente
+   - Solo edite si tiene un proxy personalizado
+
+======================================================
+Variables de entorno disponibles (en server.js):
+
+ERP_USER=correo@empresa.com
+ERP_PASS=tu_contraseña
+
+O configure desde el panel de configuración
+
+======================================================
